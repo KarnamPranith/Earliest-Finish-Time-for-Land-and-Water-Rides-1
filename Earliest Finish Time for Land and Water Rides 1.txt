@@ -1,0 +1,25 @@
+class Solution:
+    def earliestFinishTime(self, landStartTime, landDuration,
+                           waterStartTime, waterDuration):
+
+        ans = float('inf')
+
+        # Land -> Water
+        for i in range(len(landStartTime)):
+            land_end = landStartTime[i] + landDuration[i]
+
+            for j in range(len(waterStartTime)):
+                start_water = max(land_end, waterStartTime[j])
+                finish = start_water + waterDuration[j]
+                ans = min(ans, finish)
+
+        # Water -> Land
+        for j in range(len(waterStartTime)):
+            water_end = waterStartTime[j] + waterDuration[j]
+
+            for i in range(len(landStartTime)):
+                start_land = max(water_end, landStartTime[i])
+                finish = start_land + landDuration[i]
+                ans = min(ans, finish)
+
+        return ans
